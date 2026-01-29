@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${pageTitle} ?: 'Formation Center'">Formation Center</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <style>
+        body {
+            background-color: #f5f7fb;
+        }
+        .navbar-brand {
+            font-weight: 600;
+        }
+        .page-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .card-shadow {
+            box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+        }
+        footer {
+            margin-top: 2rem;
+            padding: 1rem 0;
+            color: #6b7280;
+            font-size: 0.85rem;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/}">📚 Formation Center</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="mainNavbar" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/etudiants}">Étudiants</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/formateurs}">Formateurs</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/cours}">Cours</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/inscriptions}">Inscriptions</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/notes}">Notes</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/seances}">Planning</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container" th:fragment="content">
+    <!-- Ici sera injecté le contenu des pages -->
+</div>
+
+<footer>
+    <div class="container">
+        Formation Center - Projet Spring Boot IIT – <span th:text="${#dates.format(#dates.createNow(), 'dd/MM/yyyy')}"></span>
+    </div>
+</footer>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

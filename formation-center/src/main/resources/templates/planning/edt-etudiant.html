@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Emploi du temps – ' + ${etudiant.nom} + ' ' + ${etudiant.prenom}">
+        Emploi du temps
+    </title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Formation Center</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- Titre + bouton retour -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">
+            <span th:text="'Emploi du temps – ' 
+                           + ${etudiant.nom} + ' ' 
+                           + ${etudiant.prenom}">
+                Emploi du temps
+            </span>
+        </h1>
+
+        <a class="btn btn-outline-secondary btn-sm" th:href="@{/etudiants}">
+            ← Retour à la liste des étudiants
+        </a>
+    </div>
+
+    <!-- Carte emploi du temps -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <strong th:text="'Séances planifiées pour : ' 
+                             + ${etudiant.nom} + ' ' 
+                             + ${etudiant.prenom}">
+                Séances planifiées
+            </strong>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-striped align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th style="width: 15%;">Date</th>
+                    <th style="width: 20%;">Heure</th>
+                    <th style="width: 30%;">Cours</th>
+                    <th style="width: 20%;">Formateur</th>
+                    <th style="width: 15%;">Salle</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <!-- Cas où aucune séance -->
+                <tr th:if="${#lists.isEmpty(seances)}">
+                    <td colspan="5" class="text-center text-muted py-4">
+                        Aucune séance planifiée pour cet étudiant.
+                    </td>
+                </tr>
+
+                <!-- Liste des séances -->
+                <tr th:each="s : ${seances}">
+                    <!-- Formatage de la date : 31/12/2025 -->
+                    <td th:text="${#temporals.format(s.date, 'dd/MM/yyyy')}">
+                        01/01/2025
+                    </td>
+
+                    <!-- Formatage des heures : 08:00 - 10:00 -->
+                    <td th:text="|${#temporals.format(s.heureDebut, 'HH:mm')} - ${#temporals.format(s.heureFin, 'HH:mm')}|">
+                        08:00 - 10:00
+                    </td>
+
+                    <!-- Cours -->
+                    <td th:text="${s.cours != null ? s.cours.titre : '—'}">
+                        Intitulé du cours
+                    </td>
+
+                    <!-- Formateur -->
+                    <td th:text="${s.formateur != null ? s.formateur.nom + ' ' + s.formateur.prenom : '—'}">
+                        Nom formateur
+                    </td>
+
+                    <!-- Salle -->
+                    <td th:text="${s.salle}">
+                        B101
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

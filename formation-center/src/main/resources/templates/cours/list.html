@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des cours</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">Formation Center</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/etudiants}">Étudiants</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/formateurs}">Formateurs</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/cours}">Cours</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Cours</h1>
+        <a class="btn btn-primary btn-sm" th:href="@{/cours/new}">
+            + Nouveau cours
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Code</th>
+                    <th>Titre</th>
+                    <th>Formateur</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${coursList}">
+                    <td th:text="${c.id}">1</td>
+                    <td th:text="${c.code}">CS101</td>
+                    <td th:text="${c.titre}">Spring Boot</td>
+                    <td th:text="${c.formateur != null ? c.formateur.nom : 'Non assigné'}">
+                        Formateur
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary"
+                           th:href="@{'/cours/edit/' + ${c.id}}">Modifier</a>
+                        <a class="btn btn-sm btn-outline-danger ms-1"
+                           th:href="@{'/cours/delete/' + ${c.id}}"
+                           onclick="return confirm('Supprimer ce cours ?');">
+                            Supprimer
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(coursList)}">
+                    <td colspan="5" class="text-center py-3 text-muted">
+                        Aucun cours trouvé.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
